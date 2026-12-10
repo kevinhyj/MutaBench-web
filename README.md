@@ -8,7 +8,7 @@ Interactive portal for MutaBench leaderboards, Task &amp; Prompt Explorer, quick
 
 ## Syncing leaderboard data
 
-Leaderboard scores and 95% bootstrap confidence intervals are synced from audited paper `figure_packets` and metrics in `../MutaBench/results/`:
+Leaderboard scores and 95% bootstrap confidence intervals are synced from audited paper `figure_packets` and metrics in `../MutaBench/paper/results/`:
 
 ```sh
 python3 scripts/sync_leaderboards.py

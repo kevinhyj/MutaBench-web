@@ -245,11 +245,11 @@ def _sequence_rows_for_complex(cm_rows: list[dict], domain: str, cohort: list[st
 
 def build_leaderboards() -> tuple[dict, dict]:
     boards = _extract_existing_boards(LEADERBOARDS_JS)
-    sc = json.loads((REPO_ROOT / "results" / "single_chain_metrics.json").read_text(encoding="utf-8"))["rows"]
-    cm = json.loads((REPO_ROOT / "results" / "complex_metrics.json").read_text(encoding="utf-8"))["rows"]
+    sc = json.loads((REPO_ROOT / "paper" / "results" / "single_chain_metrics.json").read_text(encoding="utf-8"))["rows"]
+    cm = json.loads((REPO_ROOT / "paper" / "results" / "complex_metrics.json").read_text(encoding="utf-8"))["rows"]
 
     for cfg in PACKET_CONFIGS:
-        pkt = json.loads((REPO_ROOT / "results" / "figure_packets" / cfg["packet"]).read_text(encoding="utf-8"))
+        pkt = json.loads((REPO_ROOT / "paper" / "results" / "figure_packets" / cfg["packet"]).read_text(encoding="utf-8"))
         cohort = pkt["cohort"]
         n = len(cohort)
         rows = []
