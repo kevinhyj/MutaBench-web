@@ -350,7 +350,7 @@ variantChoice?.addEventListener('change', () => renderBoard(variantChoice.value)
 const TERMINAL_SNIPPETS = {
   cli: `pip install "mutabench[data,llm]"\nmutabench run --tasks examples/tasks.json --labels examples/labels.csv --adapter openai --model gpt-5 --output runs/gpt5`,
   harbor: `mutabench export-harbor --tasks examples/tasks.json --labels examples/labels.csv --reward-mode clipped01 --output harbor_out\nharbor run --registry-path harbor_out/registry.json --dataset mutabench-core@1.0 --agent oracle`,
-  docker: `docker build -t ghcr.io/kevinhyj/mutabench:0.2.0 .\ndocker run --rm -v "$PWD:/work" -w /work ghcr.io/kevinhyj/mutabench:0.2.0 evaluate --tasks examples/tasks.json --labels examples/labels.csv --predictions examples/predictions.csv --output outputs/eval.json`
+  docker: `docker build -t ghcr.io/kevinhyj/mutabench:1.0.0 .\ndocker run --rm -v "$PWD:/work" -w /work ghcr.io/kevinhyj/mutabench:1.0.0 evaluate --tasks examples/tasks.json --labels examples/labels.csv --predictions examples/predictions.csv --output outputs/eval.json`
 };
 const heroTermPre = document.getElementById('hero-terminal-code');
 const heroTermCopy = document.getElementById('hero-terminal-copy');
