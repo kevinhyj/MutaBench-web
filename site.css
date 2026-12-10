@@ -18,6 +18,11 @@
   --wash-rose: linear-gradient(115deg, #728ab922 0%, #f5b5bf52 48%, #f5ddb54d 100%);
   --serif: 'EB Garamond', Georgia, serif;
   --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  --code-bg: #1e293b;
+  --code-ink: #f1f5f9;
+  --code-border: #334155;
+  --code-accent: #93c5fd;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 104px; }
@@ -148,9 +153,10 @@ td b { font-weight: 500; }
   .part-heading { margin-bottom: 48px; }
   .part-heading h2, .part-subtitle { font-size: 32px; }
   .part-description { font-size: 18px; }
-  .section-navigation { padding: 12px 12px; }
-  .section-navigation-inner { width: 100%; gap: 2px; padding: 4px; }
-  .section-navigation a { flex: 1; padding: 10px 4px; font-size: 16px; min-height: 44px; }
+  .section-navigation { padding: 10px 12px; }
+  .section-navigation-inner { width: 100%; gap: 4px; padding: 4px; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  .section-navigation-inner::-webkit-scrollbar { display: none; }
+  .section-navigation a { flex: 0 0 auto; padding: 8px 12px; font-size: 14px; min-height: 40px; }
   .nav-label-wide { display: none; }
   .nav-label-short { display: inline; }
   .intro-columns, .dataset-grid, .protocol-columns, .metric-definitions { grid-template-columns: 1fr; gap: 44px; }

@@ -1,25 +1,29 @@
 # MutaBench website
 
-Explore datasets, model comparisons and evaluation methods for molecular prediction.
+Interactive portal for MutaBench leaderboards, Task &amp; Prompt Explorer, quickstart guides, and evaluation protocols.
 
-[GitHub benchmark repository](https://github.com/kevinhyj/MutaBench) · [Website & leaderboard](https://kevinhyj.github.io/MutaBench-web/) · [Dataset on Hugging Face](https://huggingface.co/datasets/yanjiehuang/MutaBench) · [Contribute a dataset](https://github.com/kevinhyj/MutaBench-web/blob/main/CONTRIBUTING.md)
-[Paper (arXiv)](https://arxiv.org/abs/2612.07874)
+[GitHub benchmark repository](https://github.com/kevinhyj/MutaBench) · [Website &amp; leaderboard](https://kevinhyj.github.io/MutaBench-web/) · [Dataset on Hugging Face](https://huggingface.co/datasets/yanjiehuang/MutaBench) · [Submit a model](https://github.com/kevinhyj/MutaBench/blob/main/CONTRIBUTING.md) · [Contribute a dataset](https://github.com/kevinhyj/MutaBench-web/blob/main/CONTRIBUTING.md) · [Paper (arXiv)](https://arxiv.org/abs/2612.07874)
 
 [![MutaBench website showing datasets, results and evaluation methods](assets/web/homepage.png)](assets/web/homepage.png)
 
+## Syncing leaderboard data
+
+Leaderboard scores and 95% bootstrap confidence intervals are synced from audited paper `figure_packets` and metrics in `../MutaBench/results/`:
+
+```sh
+python3 scripts/sync_leaderboards.py
+python3 scripts/sync_leaderboards.py --verify
+```
+
 ## Interactive preview
 
-Run this command from the repository root and open [the local website](http://127.0.0.1:8000/).
+Run this command from the repository root and open [the local website](http://127.0.0.1:8000/):
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-In Results, choose an evaluation setting, task and condition to see the matching chart and score table.
-
 ## Citation
-
-If you use MutaBench in your research, please cite the preprint.
 
 Huang, Y. et al. General-purpose language models predict variant effects across molecular systems. arXiv:2612.07874 (2026). [DOI](https://doi.org/10.48550/arXiv.2612.07874)
 

@@ -1,153 +1,296 @@
-// Generated from saved, audited evaluation metrics.
-window.EVAGENT_LEADERBOARDS = {
+// Generated from audited MutaBench paper figure_packets and metrics.
+window.MUTABENCH_LEADERBOARDS = {
   "protein": {
     "metric": "Signed Spearman ρ",
-    "cohort": "Five general-purpose LLMs and five protein specialists on the same 17 assays. Each assay has 250 query samples.",
-    "details": "This saved comparison retains ESM-2 and selects four other specialists by mean score on these 17 assays. LLM input configurations were also selected on the displayed cohort. These are descriptive rankings, not an independently validated model-selection result.",
-    "summary": "Five general-purpose LLMs and five protein specialists share 17 assays with 250 queries each, ranked by mean signed Spearman. Model and input selection uses this cohort, so the ranking is descriptive.",
+    "cohort": "Five general-purpose LLMs and five protein specialists on the same 50 assays (48 × N250, 1 × N200, 1 × N224).",
+    "details": "Fix all 50 complete original assay queries, then select one highest-mean complete arm/thinking per LLM family. Equal assay weights; no per-assay arm mixing. Preserve the existing five-baseline roster; descriptive same-cohort selection, not held-out validation.",
+    "summary": "Five general-purpose LLMs and five protein specialists share 50 ProteinGym DMS assays, ranked by mean signed Spearman ρ.",
     "csv": "assets/results/protein-leaderboard.csv",
     "rows": [
       {
-        "model": "GPT 6.1 Sol",
-        "modelKey": "sol61_max",
-        "type": "General-purpose LLM",
-        "score": 0.5806022932240904,
-        "input": "Sequence + MSA + structure",
-        "assays": 17,
-        "kind": "llm",
-        "thinking": "max",
-        "arm": "msa_prompt_structure",
-        "protocol": "Zero-shot",
-        "rank": 1
-      },
-      {
-        "model": "AIDO Protein-RAG (16B)",
+        "model": "AIDO-RAG (16B)",
         "modelKey": "AIDO Protein-RAG (16B)",
         "type": "Protein specialist",
-        "score": 0.5772746986543901,
-        "input": "Sequence + MSA + structure",
-        "assays": 17,
+        "score": 0.5698661840597189,
+        "input": "Specialist protocol",
+        "assays": 50,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.157,
+        "ciLow": 0.5258,
+        "ciHigh": 0.6126,
+        "rank": 1
+      },
+      {
+        "model": "GPT 6.1 Sol",
+        "modelKey": "sol61_max",
+        "type": "General-purpose LLM",
+        "score": 0.5579951453130533,
+        "input": "Sequence + MSA + structure",
+        "assays": 50,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "msa_prompt_structure",
+        "protocol": "Zero-shot",
+        "provider": "openai",
+        "openWeights": false,
+        "std": 0.1651,
+        "ciLow": 0.5146,
+        "ciHigh": 0.6031,
         "rank": 2
       },
       {
         "model": "VenusREM",
         "modelKey": "VenusREM",
         "type": "Protein specialist",
-        "score": 0.5725894170588235,
-        "input": "Sequence + MSA + structure",
-        "assays": 17,
+        "score": 0.5546255706573484,
+        "input": "Specialist protocol",
+        "assays": 50,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.172,
+        "ciLow": 0.5092,
+        "ciHigh": 0.6006,
         "rank": 3
-      },
-      {
-        "model": "Gemini 4 Argon",
-        "modelKey": "argon_high",
-        "type": "General-purpose LLM",
-        "score": 0.5702069668664899,
-        "input": "Sequence + structure",
-        "assays": 17,
-        "kind": "llm",
-        "thinking": "high",
-        "arm": "structure",
-        "protocol": "Zero-shot",
-        "rank": 4
       },
       {
         "model": "ProSST (K=2048)",
         "modelKey": "ProSST (K=2048)",
         "type": "Protein specialist",
-        "score": 0.5638885840176471,
-        "input": "Sequence + structure",
-        "assays": 17,
+        "score": 0.5485772708715243,
+        "input": "Specialist protocol",
+        "assays": 50,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1745,
+        "ciLow": 0.5027,
+        "ciHigh": 0.5966,
+        "rank": 4
+      },
+      {
+        "model": "Gemini 4 Argon",
+        "modelKey": "argon_high",
+        "type": "General-purpose LLM",
+        "score": 0.5410607786587865,
+        "input": "Sequence + structure",
+        "assays": 50,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "structure",
+        "protocol": "Zero-shot",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1666,
+        "ciLow": 0.4983,
+        "ciHigh": 0.588,
         "rank": 5
       },
       {
         "model": "S3F-MSA",
         "modelKey": "S3F-MSA",
         "type": "Protein specialist",
-        "score": 0.5553719473235295,
-        "input": "Sequence + MSA + structure",
-        "assays": 17,
+        "score": 0.5406037914061531,
+        "input": "Specialist protocol",
+        "assays": 50,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1586,
+        "ciLow": 0.4964,
+        "ciHigh": 0.5845,
         "rank": 6
+      },
+      {
+        "model": "ESM2 (650M)",
+        "modelKey": "ESM2 (650M)",
+        "type": "Protein specialist",
+        "score": 0.505522492123541,
+        "input": "Specialist protocol",
+        "assays": 50,
+        "kind": "baseline",
+        "thinking": "",
+        "arm": "baseline",
+        "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.168,
+        "ciLow": 0.4601,
+        "ciHigh": 0.5533,
+        "rank": 7
       },
       {
         "model": "Gemini 3.8 Flash",
         "modelKey": "flash38_high",
         "type": "General-purpose LLM",
-        "score": 0.5345301953191605,
+        "score": 0.5051170784940069,
         "input": "Sequence + MSA + structure",
-        "assays": 17,
+        "assays": 50,
         "kind": "llm",
         "thinking": "high",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
-        "rank": 7
-      },
-      {
-        "model": "ESM-2 (650M)",
-        "modelKey": "ESM2 (650M)",
-        "type": "Protein specialist",
-        "score": 0.4930796306117647,
-        "input": "Sequence",
-        "assays": 17,
-        "kind": "baseline",
-        "thinking": "",
-        "arm": "baseline",
-        "protocol": "Zero-shot",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1561,
+        "ciLow": 0.4645,
+        "ciHigh": 0.5452,
         "rank": 8
       },
       {
         "model": "Qwen 3.8 27B",
         "modelKey": "qwen38_27b_high",
         "type": "General-purpose LLM",
-        "score": 0.42632765190762567,
+        "score": 0.42626109936483697,
         "input": "Sequence + MSA + structure",
-        "assays": 17,
+        "assays": 50,
         "kind": "llm",
         "thinking": "high",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
+        "provider": "qwen",
+        "openWeights": true,
+        "std": 0.1545,
+        "ciLow": 0.3851,
+        "ciHigh": 0.4663,
         "rank": 9
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek41_flash_max",
         "type": "General-purpose LLM",
-        "score": 0.3790745667533779,
+        "score": 0.4011140046380247,
         "input": "Sequence + MSA + structure",
-        "assays": 17,
+        "assays": 50,
         "kind": "llm",
         "thinking": "max",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
+        "provider": "deepseek",
+        "openWeights": true,
+        "std": 0.1833,
+        "ciLow": 0.351,
+        "ciHigh": 0.4496,
         "rank": 10
       }
     ],
+    "sequenceRows": [
+      {
+        "model": "GPT 6.1 Sol",
+        "modelKey": "sol61_max",
+        "type": "General-purpose LLM",
+        "score": 0.5025007880894021,
+        "input": "Sequence",
+        "assays": 50,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence/SMILES)",
+        "provider": "openai",
+        "openWeights": false,
+        "std": 0.1632,
+        "ciLow": 0.458,
+        "ciHigh": 0.5512,
+        "rank": 1
+      },
+      {
+        "model": "Gemini 4 Argon",
+        "modelKey": "argon_high",
+        "type": "General-purpose LLM",
+        "score": 0.46914410133792506,
+        "input": "Sequence",
+        "assays": 50,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence/SMILES)",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1693,
+        "ciLow": 0.424,
+        "ciHigh": 0.5148,
+        "rank": 2
+      },
+      {
+        "model": "Gemini 3.8 Flash",
+        "modelKey": "flash38_high",
+        "type": "General-purpose LLM",
+        "score": 0.4123445009659899,
+        "input": "Sequence",
+        "assays": 50,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence/SMILES)",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1363,
+        "ciLow": 0.3748,
+        "ciHigh": 0.4478,
+        "rank": 3
+      },
+      {
+        "model": "DeepSeek V4.1 Flash",
+        "modelKey": "deepseek41_flash_max",
+        "type": "General-purpose LLM",
+        "score": 0.27302269827452486,
+        "input": "Sequence",
+        "assays": 50,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence/SMILES)",
+        "provider": "deepseek",
+        "openWeights": true,
+        "std": 0.1148,
+        "ciLow": 0.2381,
+        "ciHigh": 0.3057,
+        "rank": 4
+      },
+      {
+        "model": "Qwen 3.8 27B",
+        "modelKey": "qwen38_27b_high",
+        "type": "General-purpose LLM",
+        "score": 0.2133442197766219,
+        "input": "Sequence",
+        "assays": 50,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence/SMILES)",
+        "provider": "qwen",
+        "openWeights": true,
+        "std": 0.1314,
+        "ciLow": 0.1774,
+        "ciHigh": 0.248,
+        "rank": 5
+      }
+    ],
+    "label": "Protein",
     "group": "zero",
     "task": "protein",
-    "label": "Protein",
-    "coverage": "17 matched assays · 250 queries each"
+    "cohortSize": 50,
+    "cohortTag": "Paper Cohort v1.0"
   },
   "rna": {
     "metric": "Signed Spearman ρ",
-    "cohort": "Four general-purpose LLMs and seven sequence specialists on the same 28 assays. Each assay has 250 query samples.",
-    "details": "One complete input configuration per LLM is selected by mean score on these 28 assays. DeepSeek is absent from this saved comparison because coverage was insufficient; the shorter-query assay is excluded. These are descriptive rankings on the displayed cohort.",
-    "summary": "Four general-purpose LLMs and seven sequence specialists share 28 assays with 250 queries each, ranked by mean signed Spearman. Best LLM inputs are selected on this same cohort.",
+    "cohort": "Five general-purpose LLMs and seven RNA/genomic specialists on the same 28 RNAGym assays.",
+    "details": "Freeze common assay/query coverage before selecting highest mean single complete arm/thinking per LLM family; CR3 for Ligand. No per-assay arm mixing. Existing baseline roster retained, not reselected by updated scores. Descriptive best-arm selection, not held-out selection.",
+    "summary": "Five general-purpose LLMs and seven RNA/genomic specialists share 28 RNAGym assays, ranked by mean signed Spearman ρ.",
     "csv": "assets/results/rna-leaderboard.csv",
     "rows": [
       {
@@ -161,6 +304,11 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "high",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1848,
+        "ciLow": 0.3248,
+        "ciHigh": 0.4616,
         "rank": 1
       },
       {
@@ -174,19 +322,29 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "max",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
+        "provider": "openai",
+        "openWeights": false,
+        "std": 0.2119,
+        "ciLow": 0.2757,
+        "ciHigh": 0.4251,
         "rank": 2
       },
       {
         "model": "Gemini 3.8 Flash",
         "modelKey": "flash38_high",
         "type": "General-purpose LLM",
-        "score": 0.26800102577359974,
-        "input": "Sequence + MSA + structure",
+        "score": 0.29093346289135025,
+        "input": "Sequence + MSA",
         "assays": 28,
         "kind": "llm",
         "thinking": "high",
-        "arm": "msa_prompt_structure",
+        "arm": "msa_prompt",
         "protocol": "Zero-shot",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1744,
+        "ciLow": 0.2247,
+        "ciHigh": 0.356,
         "rank": 3
       },
       {
@@ -200,241 +358,456 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "high",
         "arm": "msa_prompt",
         "protocol": "Zero-shot",
+        "provider": "qwen",
+        "openWeights": true,
+        "std": 0.1667,
+        "ciLow": 0.1208,
+        "ciHigh": 0.2396,
         "rank": 4
+      },
+      {
+        "model": "DeepSeek V4.1 Flash",
+        "modelKey": "deepseek41_flash_max",
+        "type": "General-purpose LLM",
+        "score": 0.16622173241552785,
+        "input": "Sequence + MSA",
+        "assays": 28,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "msa_prompt",
+        "protocol": "Zero-shot",
+        "provider": "deepseek",
+        "openWeights": true,
+        "std": 0.1621,
+        "ciLow": 0.1086,
+        "ciHigh": 0.2295,
+        "rank": 5
       },
       {
         "model": "RNAErnie",
         "modelKey": "RNAErnie",
-        "type": "Sequence specialist",
+        "type": "RNA / genomic specialist",
         "score": 0.14837377960100184,
-        "input": "Sequence",
+        "input": "Specialist protocol",
         "assays": 28,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 5
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1627,
+        "ciLow": 0.0911,
+        "ciHigh": 0.2117,
+        "rank": 6
       },
       {
         "model": "Nucleotide Transformer",
         "modelKey": "NT",
-        "type": "Sequence specialist",
+        "type": "RNA / genomic specialist",
         "score": 0.14187530006880858,
-        "input": "Sequence",
+        "input": "Specialist protocol",
         "assays": 28,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 6
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.184,
+        "ciLow": 0.0759,
+        "ciHigh": 0.2075,
+        "rank": 7
       },
       {
         "model": "RNA-FM",
         "modelKey": "RNA-FM",
-        "type": "Sequence specialist",
+        "type": "RNA / genomic specialist",
         "score": 0.11973423744309011,
-        "input": "Sequence",
+        "input": "Specialist protocol",
         "assays": 28,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 7
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.2598,
+        "ciLow": 0.0203,
+        "ciHigh": 0.2123,
+        "rank": 8
       },
       {
         "model": "Evo2",
         "modelKey": "evo2",
-        "type": "Sequence specialist",
+        "type": "RNA / genomic specialist",
         "score": 0.08013923427474928,
-        "input": "Sequence",
+        "input": "Specialist protocol",
         "assays": 28,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 8
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.2468,
+        "ciLow": -0.0135,
+        "ciHigh": 0.1695,
+        "rank": 9
       },
       {
         "model": "RiNALMo",
         "modelKey": "rinalmo",
-        "type": "Sequence specialist",
+        "type": "RNA / genomic specialist",
         "score": 0.05970360496082607,
-        "input": "Sequence",
+        "input": "Specialist protocol",
         "assays": 28,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 9
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1312,
+        "ciLow": 0.0121,
+        "ciHigh": 0.1097,
+        "rank": 10
       },
       {
         "model": "Evo1.5",
         "modelKey": "evo1.5",
-        "type": "Sequence specialist",
+        "type": "RNA / genomic specialist",
         "score": 0.027527624776605388,
-        "input": "Sequence",
+        "input": "Specialist protocol",
         "assays": 28,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 10
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.219,
+        "ciLow": -0.0494,
+        "ciHigh": 0.1149,
+        "rank": 11
       },
       {
         "model": "Evo1",
         "modelKey": "evo1",
-        "type": "Sequence specialist",
+        "type": "RNA / genomic specialist",
         "score": 0.014318584673880204,
-        "input": "Sequence",
+        "input": "Specialist protocol",
         "assays": 28,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 11
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1952,
+        "ciLow": -0.058,
+        "ciHigh": 0.0899,
+        "rank": 12
       }
     ],
-    "group": "zero",
-    "task": "rna",
-    "label": "RNA",
-    "coverage": "28 matched assays · 250 queries each"
-  },
-  "ligand": {
-    "metric": "AUROC",
-    "cohort": "Four general-purpose LLMs and four supervised molecular baselines on the same 10 endpoints and official test rows.",
-    "details": "LLMs use zero-shot prompts and CR3: average three predictions per molecule, then compute AUROC within each endpoint. The four baselines were trained on endpoint train/validation data, so supervision budgets differ. DeepSeek and three incompletely covered endpoints are excluded from this saved comparison. Best LLM configurations are selected on this same cohort.",
-    "summary": "Four zero-shot LLMs (CR3) and four endpoint-trained baselines share 10 official test sets, ranked by mean AUROC. Best LLM inputs are selected on this cohort; supervision budgets differ.",
-    "csv": "assets/results/ligand-leaderboard.csv",
-    "rows": [
+    "sequenceRows": [
       {
         "model": "Gemini 4 Argon",
         "modelKey": "argon_high",
         "type": "General-purpose LLM",
-        "score": 0.9052271956128803,
-        "input": "SMILES + 3D",
-        "assays": 10,
+        "score": 0.3682224850447938,
+        "input": "Sequence",
+        "assays": 28,
         "kind": "llm",
         "thinking": "high",
-        "arm": "smiles_structure",
-        "protocol": "CR3",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence/SMILES)",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1597,
+        "ciLow": 0.3085,
+        "ciHigh": 0.4286,
         "rank": 1
       },
       {
         "model": "GPT 6.1 Sol",
         "modelKey": "sol61_max",
         "type": "General-purpose LLM",
-        "score": 0.9017518970175158,
-        "input": "SMILES-derived 2D",
-        "assays": 10,
+        "score": 0.3233769724701703,
+        "input": "Sequence",
+        "assays": 28,
         "kind": "llm",
         "thinking": "max",
-        "arm": "smiles",
-        "protocol": "CR3",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence/SMILES)",
+        "provider": "openai",
+        "openWeights": false,
+        "std": 0.2055,
+        "ciLow": 0.2503,
+        "ciHigh": 0.3962,
         "rank": 2
       },
       {
         "model": "Gemini 3.8 Flash",
         "modelKey": "flash38_high",
         "type": "General-purpose LLM",
-        "score": 0.8821665747608824,
-        "input": "SMILES + 3D",
-        "assays": 10,
+        "score": 0.24988744415923583,
+        "input": "Sequence",
+        "assays": 28,
         "kind": "llm",
         "thinking": "high",
-        "arm": "smiles_structure",
-        "protocol": "CR3",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence/SMILES)",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1454,
+        "ciLow": 0.1965,
+        "ciHigh": 0.3008,
         "rank": 3
       },
       {
-        "model": "RDKit + XGBoost",
-        "modelKey": "RDKit descriptors + XGBoost",
-        "type": "Supervised baseline",
-        "score": 0.8154520379295026,
-        "input": "SMILES-derived 2D",
-        "assays": 10,
-        "kind": "baseline",
-        "thinking": "",
-        "arm": "baseline",
-        "protocol": "Supervised",
+        "model": "DeepSeek V4.1 Flash",
+        "modelKey": "deepseek41_flash_max",
+        "type": "General-purpose LLM",
+        "score": 0.14022439713027635,
+        "input": "Sequence",
+        "assays": 28,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence/SMILES)",
+        "provider": "deepseek",
+        "openWeights": true,
+        "std": 0.1374,
+        "ciLow": 0.0935,
+        "ciHigh": 0.1921,
         "rank": 4
-      },
-      {
-        "model": "ECFP4 + RF",
-        "modelKey": "ECFP4 + Random Forest",
-        "type": "Supervised baseline",
-        "score": 0.7844997742142774,
-        "input": "SMILES-derived 2D",
-        "assays": 10,
-        "kind": "baseline",
-        "thinking": "",
-        "arm": "baseline",
-        "protocol": "Supervised",
-        "rank": 5
-      },
-      {
-        "model": "Chemprop",
-        "modelKey": "Chemprop",
-        "type": "Supervised baseline",
-        "score": 0.7684759252681632,
-        "input": "SMILES-derived 2D",
-        "assays": 10,
-        "kind": "baseline",
-        "thinking": "",
-        "arm": "baseline",
-        "protocol": "Supervised",
-        "rank": 6
       },
       {
         "model": "Qwen 3.8 27B",
         "modelKey": "qwen38_27b_high",
         "type": "General-purpose LLM",
-        "score": 0.749285478627182,
-        "input": "SMILES + 3D",
-        "assays": 10,
+        "score": 0.1341942183119679,
+        "input": "Sequence",
+        "assays": 28,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence/SMILES)",
+        "provider": "qwen",
+        "openWeights": true,
+        "std": 0.1463,
+        "ciLow": 0.0811,
+        "ciHigh": 0.188,
+        "rank": 5
+      }
+    ],
+    "label": "RNA",
+    "group": "zero",
+    "task": "rna",
+    "cohortSize": 28,
+    "cohortTag": "Paper Cohort v1.0"
+  },
+  "ligand": {
+    "metric": "AUROC",
+    "cohort": "Five general-purpose LLMs (zero-shot CR3) and four supervised molecular baselines on 13 TDC ADMET classification endpoints.",
+    "details": "Freeze common assay/query coverage before selecting highest mean single complete arm/thinking per LLM family; CR3 for Ligand. No per-assay arm mixing. Existing baseline roster retained, not reselected by updated scores. Descriptive best-arm selection, not held-out selection.",
+    "summary": "Five general-purpose LLMs and four supervised molecular baselines evaluated across 13 ADMET classification endpoints by AUROC.",
+    "csv": "assets/results/ligand-leaderboard.csv",
+    "rows": [
+      {
+        "model": "Gemini 4 Argon",
+        "modelKey": "argon_high",
+        "type": "General-purpose LLM",
+        "score": 0.890005953146628,
+        "input": "SMILES + computed 3D",
+        "assays": 13,
         "kind": "llm",
         "thinking": "high",
         "arm": "smiles_structure",
-        "protocol": "CR3",
+        "protocol": "Zero-shot",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.0543,
+        "ciLow": 0.8611,
+        "ciHigh": 0.9201,
+        "rank": 1
+      },
+      {
+        "model": "GPT 6.1 Sol",
+        "modelKey": "sol61_max",
+        "type": "General-purpose LLM",
+        "score": 0.8808708297253529,
+        "input": "SMILES",
+        "assays": 13,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "smiles",
+        "protocol": "Zero-shot",
+        "provider": "openai",
+        "openWeights": false,
+        "std": 0.0677,
+        "ciLow": 0.8426,
+        "ciHigh": 0.9165,
+        "rank": 2
+      },
+      {
+        "model": "Gemini 3.8 Flash",
+        "modelKey": "flash38_high",
+        "type": "General-purpose LLM",
+        "score": 0.8627962525321284,
+        "input": "SMILES + computed 3D",
+        "assays": 13,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "smiles_structure",
+        "protocol": "Zero-shot",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.0722,
+        "ciLow": 0.8247,
+        "ciHigh": 0.9028,
+        "rank": 3
+      },
+      {
+        "model": "RDKit + XGBoost",
+        "modelKey": "RDKit descriptors + XGBoost",
+        "type": "Molecular baseline",
+        "score": 0.8307765562354869,
+        "input": "Specialist protocol",
+        "assays": 13,
+        "kind": "baseline",
+        "thinking": "",
+        "arm": "baseline",
+        "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1095,
+        "ciLow": 0.7701,
+        "ciHigh": 0.8825,
+        "rank": 4
+      },
+      {
+        "model": "DeepSeek V4.1 Flash",
+        "modelKey": "deepseek41_flash_max",
+        "type": "General-purpose LLM",
+        "score": 0.8292227818363485,
+        "input": "SMILES + computed 3D",
+        "assays": 13,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "smiles_structure",
+        "protocol": "Zero-shot",
+        "provider": "deepseek",
+        "openWeights": true,
+        "std": 0.0913,
+        "ciLow": 0.7827,
+        "ciHigh": 0.8803,
+        "rank": 5
+      },
+      {
+        "model": "ECFP4 + RF",
+        "modelKey": "ECFP4 + Random Forest",
+        "type": "Molecular baseline",
+        "score": 0.8025853773676472,
+        "input": "Specialist protocol",
+        "assays": 13,
+        "kind": "baseline",
+        "thinking": "",
+        "arm": "baseline",
+        "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1216,
+        "ciLow": 0.7343,
+        "ciHigh": 0.8584,
+        "rank": 6
+      },
+      {
+        "model": "Chemprop",
+        "modelKey": "Chemprop",
+        "type": "Molecular baseline",
+        "score": 0.7946665809784786,
+        "input": "Specialist protocol",
+        "assays": 13,
+        "kind": "baseline",
+        "thinking": "",
+        "arm": "baseline",
+        "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1311,
+        "ciLow": 0.7213,
+        "ciHigh": 0.8582,
         "rank": 7
       },
       {
         "model": "Uni-Mol",
         "modelKey": "Uni-Mol + endpoint head",
-        "type": "Supervised baseline",
-        "score": 0.7233160994149835,
-        "input": "SMILES + 3D",
-        "assays": 10,
+        "type": "Molecular baseline",
+        "score": 0.746094380022343,
+        "input": "Specialist protocol",
+        "assays": 13,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
-        "protocol": "Supervised",
+        "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1124,
+        "ciLow": 0.6822,
+        "ciHigh": 0.7992,
         "rank": 8
+      },
+      {
+        "model": "Qwen 3.8 27B",
+        "modelKey": "qwen38_27b_high",
+        "type": "General-purpose LLM",
+        "score": 0.7372473453102903,
+        "input": "SMILES + computed 3D",
+        "assays": 13,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "smiles_structure",
+        "protocol": "Zero-shot",
+        "provider": "qwen",
+        "openWeights": true,
+        "std": 0.107,
+        "ciLow": 0.6813,
+        "ciHigh": 0.7967,
+        "rank": 9
       }
     ],
+    "sequenceRows": [],
+    "label": "Ligand classification",
     "group": "zero",
     "task": "ligand",
-    "label": "Ligand classification",
-    "coverage": "10 matched endpoints · official test sets"
+    "cohortSize": 13,
+    "cohortTag": "Paper Cohort v1.0"
   },
   "ligand-regression": {
-    "group": "zero",
-    "task": "ligand-regression",
-    "label": "Ligand regression",
     "metric": "Signed Spearman ρ",
-    "summary": "8 matched endpoints, ranked by mean signed Spearman. Zero-shot LLMs use CR3; molecular baselines are endpoint-trained, so supervision budgets differ. Best LLM inputs are selected on this cohort; rankings are descriptive.",
-    "coverage": "8 matched endpoints · official test sets",
+    "cohort": "Five general-purpose LLMs (zero-shot CR3) and four supervised molecular baselines on 8 TDC ADMET regression endpoints.",
+    "details": "Freeze common assay/query coverage before selecting highest mean single complete arm/thinking per LLM family; CR3 for Ligand. No per-assay arm mixing. Existing baseline roster retained, not reselected by updated scores. Descriptive best-arm selection, not held-out selection.",
+    "summary": "Five general-purpose LLMs and four supervised molecular baselines evaluated across 8 ADMET regression endpoints by signed Spearman ρ.",
+    "csv": "assets/results/ligand-leaderboard.csv",
     "rows": [
       {
         "model": "Gemini 4 Argon",
         "modelKey": "argon_high",
         "type": "General-purpose LLM",
         "score": 0.743532021548039,
-        "input": "SMILES-derived 2D",
+        "input": "SMILES",
         "assays": 8,
         "kind": "llm",
         "thinking": "high",
         "arm": "smiles",
-        "protocol": "CR3",
+        "protocol": "Zero-shot",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1377,
+        "ciLow": 0.6458,
+        "ciHigh": 0.829,
         "rank": 1
       },
       {
@@ -442,220 +815,402 @@ window.EVAGENT_LEADERBOARDS = {
         "modelKey": "sol61_max",
         "type": "General-purpose LLM",
         "score": 0.6975021544092781,
-        "input": "SMILES + 3D",
+        "input": "SMILES + computed 3D",
         "assays": 8,
         "kind": "llm",
         "thinking": "max",
         "arm": "smiles_structure",
-        "protocol": "CR3",
+        "protocol": "Zero-shot",
+        "provider": "openai",
+        "openWeights": false,
+        "std": 0.1822,
+        "ciLow": 0.5753,
+        "ciHigh": 0.8086,
         "rank": 2
       },
       {
         "model": "Gemini 3.8 Flash",
-        "modelKey": "flash38_medium",
+        "modelKey": "flash38_high",
         "type": "General-purpose LLM",
-        "score": 0.6120455627913645,
-        "input": "SMILES-derived 2D",
+        "score": 0.6514069901875634,
+        "input": "SMILES + computed 3D",
         "assays": 8,
         "kind": "llm",
-        "thinking": "medium",
-        "arm": "smiles",
-        "protocol": "CR3",
+        "thinking": "high",
+        "arm": "smiles_structure",
+        "protocol": "Zero-shot",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.2201,
+        "ciLow": 0.5021,
+        "ciHigh": 0.788,
         "rank": 3
       },
       {
         "model": "RDKit + XGBoost",
         "modelKey": "RDKit descriptors + XGBoost",
-        "type": "Supervised baseline",
+        "type": "Molecular baseline",
         "score": 0.5841469318206234,
-        "input": "SMILES-derived 2D",
+        "input": "Specialist protocol",
         "assays": 8,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
-        "protocol": "Supervised",
+        "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1717,
+        "ciLow": 0.4721,
+        "ciHigh": 0.6995,
         "rank": 4
       },
       {
         "model": "Chemprop",
         "modelKey": "Chemprop",
-        "type": "Supervised baseline",
+        "type": "Molecular baseline",
         "score": 0.5689314790428246,
-        "input": "SMILES-derived 2D",
+        "input": "Specialist protocol",
         "assays": 8,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
-        "protocol": "Supervised",
+        "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1801,
+        "ciLow": 0.4519,
+        "ciHigh": 0.68,
         "rank": 5
+      },
+      {
+        "model": "DeepSeek V4.1 Flash",
+        "modelKey": "deepseek41_flash_max",
+        "type": "General-purpose LLM",
+        "score": 0.526559127475022,
+        "input": "SMILES",
+        "assays": 8,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "smiles",
+        "protocol": "Zero-shot",
+        "provider": "deepseek",
+        "openWeights": true,
+        "std": 0.2063,
+        "ciLow": 0.3934,
+        "ciHigh": 0.6503,
+        "rank": 6
       },
       {
         "model": "ECFP4 + RF",
         "modelKey": "ECFP4 + Random Forest",
-        "type": "Supervised baseline",
+        "type": "Molecular baseline",
         "score": 0.4778174476272533,
-        "input": "SMILES-derived 2D",
+        "input": "Specialist protocol",
         "assays": 8,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
-        "protocol": "Supervised",
-        "rank": 6
+        "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1662,
+        "ciLow": 0.3697,
+        "ciHigh": 0.591,
+        "rank": 7
       },
       {
         "model": "Qwen 3.8 27B",
         "modelKey": "qwen38_27b_high",
         "type": "General-purpose LLM",
-        "score": 0.32992038830680814,
-        "input": "SMILES-derived 2D",
+        "score": 0.32990000065152175,
+        "input": "SMILES",
         "assays": 8,
         "kind": "llm",
         "thinking": "high",
         "arm": "smiles",
-        "protocol": "CR3",
-        "rank": 7
+        "protocol": "Zero-shot",
+        "provider": "qwen",
+        "openWeights": true,
+        "std": 0.2344,
+        "ciLow": 0.1713,
+        "ciHigh": 0.4799,
+        "rank": 8
       },
       {
         "model": "Uni-Mol",
         "modelKey": "Uni-Mol + endpoint head",
-        "type": "Supervised baseline",
+        "type": "Molecular baseline",
         "score": 0.3078843699297193,
-        "input": "SMILES + 3D",
+        "input": "Specialist protocol",
         "assays": 8,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
-        "protocol": "Supervised",
-        "rank": 8
+        "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.2266,
+        "ciLow": 0.1511,
+        "ciHigh": 0.4474,
+        "rank": 9
       }
-    ]
+    ],
+    "sequenceRows": [],
+    "label": "Ligand regression",
+    "group": "zero",
+    "task": "ligand-regression",
+    "cohortSize": 8,
+    "cohortTag": "Paper Cohort v1.0"
   },
   "protein-protein": {
-    "group": "zero",
-    "task": "protein-protein",
-    "label": "Protein–Protein",
     "metric": "Signed Spearman ρ",
-    "summary": "5 matched assays with 250 queries each, ranked by mean signed Spearman. LLMs, biological models and task-specific baselines share the saved query sets. Best LLM inputs are selected on this cohort; rankings are descriptive.",
-    "coverage": "5 matched assays · 250 queries each",
+    "cohort": "Five general-purpose LLMs and four complex specialists on the same 27 AbAgym and BindingGym assays.",
+    "details": "Same frozen PPI27 cohort, all nine models complete N250. Each LLM uses the single model/arm configuration maximizing signed mean Spearman on these same 27 assays; descriptive same-cohort selection. DDAffinity uses saved completed rerun metrics, official ten-model negative mean ddG, training overlap not excluded.",
+    "summary": "Five general-purpose LLMs and four complex specialists share 27 protein–protein binding assays, ranked by mean signed Spearman ρ.",
+    "csv": "assets/results/protein-leaderboard.csv",
     "rows": [
       {
         "model": "Gemini 4 Argon",
         "modelKey": "argon_high",
         "type": "General-purpose LLM",
-        "score": 0.45000359683829627,
+        "score": 0.43708666398843066,
         "input": "Sequence + structure",
-        "assays": 5,
+        "assays": 27,
         "kind": "llm",
         "thinking": "high",
         "arm": "structure",
         "protocol": "Zero-shot",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1919,
+        "ciLow": 0.3594,
+        "ciHigh": 0.5023,
         "rank": 1
       },
       {
         "model": "GPT 6.1 Sol",
         "modelKey": "sol61_max",
         "type": "General-purpose LLM",
-        "score": 0.4406532960715224,
+        "score": 0.40342522924754626,
         "input": "Sequence + MSA + structure",
-        "assays": 5,
+        "assays": 27,
         "kind": "llm",
         "thinking": "max",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
+        "provider": "openai",
+        "openWeights": false,
+        "std": 0.2062,
+        "ciLow": 0.325,
+        "ciHigh": 0.4686,
         "rank": 2
       },
       {
         "model": "Gemini 3.8 Flash",
-        "modelKey": "flash38_medium",
+        "modelKey": "flash38_high",
         "type": "General-purpose LLM",
-        "score": 0.37524684137545833,
+        "score": 0.3784937834746412,
         "input": "Sequence + structure",
-        "assays": 5,
+        "assays": 27,
         "kind": "llm",
-        "thinking": "medium",
+        "thinking": "high",
         "arm": "structure",
         "protocol": "Zero-shot",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1578,
+        "ciLow": 0.3208,
+        "ciHigh": 0.4347,
         "rank": 3
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek41_flash_max",
         "type": "General-purpose LLM",
-        "score": 0.3639063965650933,
-        "input": "Sequence + structure",
-        "assays": 5,
+        "score": 0.3107767359435607,
+        "input": "Sequence + MSA + structure",
+        "assays": 27,
         "kind": "llm",
         "thinking": "max",
-        "arm": "structure",
+        "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
+        "provider": "deepseek",
+        "openWeights": true,
+        "std": 0.1724,
+        "ciLow": 0.2491,
+        "ciHigh": 0.366,
         "rank": 4
+      },
+      {
+        "model": "ESM-2",
+        "modelKey": "ESM-2",
+        "type": "Complex specialist",
+        "score": 0.23979626767484094,
+        "input": "Specialist protocol",
+        "assays": 27,
+        "kind": "baseline",
+        "thinking": "",
+        "arm": "baseline",
+        "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.2827,
+        "ciLow": 0.1383,
+        "ciHigh": 0.3368,
+        "rank": 5
       },
       {
         "model": "Qwen 3.8 27B",
         "modelKey": "qwen38_27b_high",
         "type": "General-purpose LLM",
-        "score": 0.25193693340055007,
+        "score": 0.22980305134279702,
         "input": "Sequence + MSA + structure",
-        "assays": 5,
+        "assays": 27,
         "kind": "llm",
         "thinking": "high",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
-        "rank": 5
-      },
-      {
-        "model": "ESM-2",
-        "modelKey": "ESM-2",
-        "type": "Specialist / task baseline",
-        "score": 0.23204534843788605,
-        "input": "Sequence",
-        "assays": 5,
-        "kind": "baseline",
-        "thinking": "",
-        "arm": "baseline",
-        "protocol": "Zero-shot",
+        "provider": "qwen",
+        "openWeights": true,
+        "std": 0.1656,
+        "ciLow": 0.1707,
+        "ciHigh": 0.2861,
         "rank": 6
-      },
-      {
-        "model": "PPIformer",
-        "modelKey": "PPIformer",
-        "type": "Specialist / task baseline",
-        "score": 0.15986030137506999,
-        "input": "structure",
-        "assays": 5,
-        "kind": "baseline",
-        "thinking": "",
-        "arm": "baseline",
-        "protocol": "Zero-shot",
-        "rank": 7
       },
       {
         "model": "FoldX",
         "modelKey": "FoldX",
-        "type": "Specialist / task baseline",
-        "score": 0.12182437634945023,
-        "input": "structure",
-        "assays": 5,
+        "type": "Complex specialist",
+        "score": 0.20308004737983562,
+        "input": "Specialist protocol",
+        "assays": 27,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1839,
+        "ciLow": 0.1309,
+        "ciHigh": 0.2719,
+        "rank": 7
+      },
+      {
+        "model": "PPIformer",
+        "modelKey": "PPIformer",
+        "type": "Complex specialist",
+        "score": 0.19765687568810028,
+        "input": "Specialist protocol",
+        "assays": 27,
+        "kind": "baseline",
+        "thinking": "",
+        "arm": "baseline",
+        "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1525,
+        "ciLow": 0.1448,
+        "ciHigh": 0.2516,
         "rank": 8
       },
       {
         "model": "DDAffinity",
         "modelKey": "DDAffinity",
-        "type": "Specialist / task baseline",
-        "score": 0.016507163323172883,
-        "input": "Sequence + structure",
-        "assays": 5,
+        "type": "Complex specialist",
+        "score": 0.04786975914019623,
+        "input": "Specialist protocol",
+        "assays": 27,
         "kind": "baseline",
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
+        "provider": "biofm",
+        "openWeights": true,
+        "std": 0.1792,
+        "ciLow": -0.015,
+        "ciHigh": 0.1111,
         "rank": 9
       }
-    ]
+    ],
+    "sequenceRows": [
+      {
+        "model": "Gemini 4 Argon",
+        "modelKey": "argon_high",
+        "type": "General-purpose LLM",
+        "score": 0.4268951722556386,
+        "input": "Sequence",
+        "assays": 27,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1712,
+        "ciLow": 0.3644,
+        "ciHigh": 0.4841,
+        "rank": 1
+      },
+      {
+        "model": "GPT 6.1 Sol",
+        "modelKey": "sol61_max",
+        "type": "General-purpose LLM",
+        "score": 0.3540846081821836,
+        "input": "Sequence",
+        "assays": 27,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "openai",
+        "openWeights": false,
+        "std": 0.2194,
+        "ciLow": 0.2719,
+        "ciHigh": 0.4251,
+        "rank": 2
+      },
+      {
+        "model": "Gemini 3.8 Flash",
+        "modelKey": "flash38_high",
+        "type": "General-purpose LLM",
+        "score": 0.3399436179426922,
+        "input": "Sequence",
+        "assays": 27,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1493,
+        "ciLow": 0.2834,
+        "ciHigh": 0.3924,
+        "rank": 3
+      },
+      {
+        "model": "Qwen 3.8 27B",
+        "modelKey": "qwen38_27b_high",
+        "type": "General-purpose LLM",
+        "score": 0.20976640670829774,
+        "input": "Sequence",
+        "assays": 27,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "qwen",
+        "openWeights": true,
+        "std": 0.1689,
+        "ciLow": 0.1506,
+        "ciHigh": 0.2653,
+        "rank": 4
+      }
+    ],
+    "label": "Protein–Protein",
+    "group": "zero",
+    "task": "protein-protein",
+    "cohortSize": 27,
+    "cohortTag": "Paper Cohort v1.0"
   },
   "protein-rna": {
     "group": "zero",
@@ -676,7 +1231,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "medium",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "GPT 6.1 Sol",
@@ -689,7 +1246,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "max",
         "arm": "sequence",
         "protocol": "Zero-shot",
-        "rank": 2
+        "rank": 2,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 4 Argon",
@@ -702,7 +1261,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "high",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Qwen 3.8 27B",
@@ -715,10 +1276,12 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "high",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
-        "rank": 4
+        "rank": 4,
+        "provider": "qwen",
+        "openWeights": true
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek41_flash_max",
         "type": "General-purpose LLM",
         "score": 0.28557330930262625,
@@ -728,7 +1291,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "max",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
-        "rank": 5
+        "rank": 5,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "PremPRI",
@@ -741,7 +1306,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "MSA-only",
@@ -754,7 +1321,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2",
@@ -767,7 +1336,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "mCSM-NA",
@@ -780,7 +1351,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "CoPRA",
@@ -793,7 +1366,101 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 10
+        "rank": 10,
+        "provider": "biofm",
+        "openWeights": true
+      }
+    ],
+    "sequenceRows": [
+      {
+        "model": "GPT 6.1 Sol",
+        "modelKey": "sol61_max",
+        "type": "General-purpose LLM",
+        "score": 0.34569483082369296,
+        "input": "Sequence",
+        "assays": 9,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "openai",
+        "openWeights": false,
+        "std": 0.3142,
+        "ciLow": 0.1488,
+        "ciHigh": 0.54,
+        "rank": 1
+      },
+      {
+        "model": "Gemini 4 Argon",
+        "modelKey": "argon_high",
+        "type": "General-purpose LLM",
+        "score": 0.333474311839846,
+        "input": "Sequence",
+        "assays": 9,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.2857,
+        "ciLow": 0.1639,
+        "ciHigh": 0.5152,
+        "rank": 2
+      },
+      {
+        "model": "Qwen 3.8 27B",
+        "modelKey": "qwen38_27b_high",
+        "type": "General-purpose LLM",
+        "score": 0.18746527630507598,
+        "input": "Sequence",
+        "assays": 9,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "qwen",
+        "openWeights": true,
+        "std": 0.3698,
+        "ciLow": -0.0348,
+        "ciHigh": 0.4186,
+        "rank": 3
+      },
+      {
+        "model": "DeepSeek V4.1 Flash",
+        "modelKey": "deepseek41_flash_max",
+        "type": "General-purpose LLM",
+        "score": 0.1262674808577693,
+        "input": "Sequence",
+        "assays": 9,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "deepseek",
+        "openWeights": true,
+        "std": 0.3101,
+        "ciLow": -0.054,
+        "ciHigh": 0.3237,
+        "rank": 4
+      },
+      {
+        "model": "Gemini 3.8 Flash",
+        "modelKey": "flash38_high",
+        "type": "General-purpose LLM",
+        "score": 0.09700033956668333,
+        "input": "Sequence",
+        "assays": 9,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.3415,
+        "ciLow": -0.1042,
+        "ciHigh": 0.3099,
+        "rank": 5
       }
     ]
   },
@@ -816,7 +1483,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "high",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
-        "rank": 1
+        "rank": 1,
+        "provider": "qwen",
+        "openWeights": true
       },
       {
         "model": "Gemini 4 Argon",
@@ -829,7 +1498,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "high",
         "arm": "structure",
         "protocol": "Zero-shot",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -842,7 +1513,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "low",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "GPT 6.1 Sol",
@@ -855,10 +1528,12 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "max",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
-        "rank": 4
+        "rank": 4,
+        "provider": "openai",
+        "openWeights": false
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek41_flash_max",
         "type": "General-purpose LLM",
         "score": 0.30649401863490155,
@@ -868,7 +1543,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "max",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
-        "rank": 5
+        "rank": 5,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "FoldX",
@@ -881,7 +1558,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "PremPDI",
@@ -894,7 +1573,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "mCSM-NA",
@@ -907,7 +1588,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "PDA-MutPred",
@@ -920,7 +1603,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2",
@@ -933,7 +1618,83 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 10
+        "rank": 10,
+        "provider": "biofm",
+        "openWeights": true
+      }
+    ],
+    "sequenceRows": [
+      {
+        "model": "Gemini 3.8 Flash",
+        "modelKey": "flash38_high",
+        "type": "General-purpose LLM",
+        "score": 0.3247163604829341,
+        "input": "Sequence",
+        "assays": 18,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.1923,
+        "ciLow": 0.2427,
+        "ciHigh": 0.4114,
+        "rank": 1
+      },
+      {
+        "model": "Gemini 4 Argon",
+        "modelKey": "argon_high",
+        "type": "General-purpose LLM",
+        "score": 0.30592590614558995,
+        "input": "Sequence",
+        "assays": 18,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.269,
+        "ciLow": 0.1821,
+        "ciHigh": 0.4263,
+        "rank": 2
+      },
+      {
+        "model": "GPT 6.1 Sol",
+        "modelKey": "sol61_max",
+        "type": "General-purpose LLM",
+        "score": 0.29497708942683465,
+        "input": "Sequence",
+        "assays": 18,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "openai",
+        "openWeights": false,
+        "std": 0.2772,
+        "ciLow": 0.1613,
+        "ciHigh": 0.4098,
+        "rank": 3
+      },
+      {
+        "model": "Qwen 3.8 27B",
+        "modelKey": "qwen38_27b_high",
+        "type": "General-purpose LLM",
+        "score": 0.08161832421362109,
+        "input": "Sequence",
+        "assays": 18,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "qwen",
+        "openWeights": true,
+        "std": 0.3181,
+        "ciLow": -0.0582,
+        "ciHigh": 0.2237,
+        "rank": 4
       }
     ]
   },
@@ -956,7 +1717,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "medium",
         "arm": "structure",
         "protocol": "Zero-shot",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 4 Argon",
@@ -969,7 +1732,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "high",
         "arm": "structure",
         "protocol": "Zero-shot",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "GPT 6.1 Sol",
@@ -982,7 +1747,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "max",
         "arm": "msa_prompt_structure",
         "protocol": "Zero-shot",
-        "rank": 3
+        "rank": 3,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "RosettaLigand",
@@ -995,10 +1762,12 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek41_flash_max",
         "type": "General-purpose LLM",
         "score": 0.44456996742098354,
@@ -1008,7 +1777,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "max",
         "arm": "structure",
         "protocol": "Zero-shot",
-        "rank": 5
+        "rank": 5,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Qwen 3.8 27B",
@@ -1021,7 +1792,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "high",
         "arm": "structure",
         "protocol": "Zero-shot",
-        "rank": 6
+        "rank": 6,
+        "provider": "qwen",
+        "openWeights": true
       },
       {
         "model": "EVmutation / Potts",
@@ -1034,7 +1807,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2",
@@ -1047,7 +1822,9 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Boltz-2 affinity",
@@ -1060,7 +1837,83 @@ window.EVAGENT_LEADERBOARDS = {
         "thinking": "",
         "arm": "baseline",
         "protocol": "Zero-shot",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
+      }
+    ],
+    "sequenceRows": [
+      {
+        "model": "Gemini 4 Argon",
+        "modelKey": "argon_high",
+        "type": "General-purpose LLM",
+        "score": 0.39999999999999997,
+        "input": "Sequence",
+        "assays": 8,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.2937,
+        "ciLow": 0.2211,
+        "ciHigh": 0.5788,
+        "rank": 1
+      },
+      {
+        "model": "GPT 6.1 Sol",
+        "modelKey": "sol61_max",
+        "type": "General-purpose LLM",
+        "score": 0.18446912130289805,
+        "input": "Sequence",
+        "assays": 8,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "openai",
+        "openWeights": false,
+        "std": 0.3761,
+        "ciLow": -0.0532,
+        "ciHigh": 0.4337,
+        "rank": 2
+      },
+      {
+        "model": "Gemini 3.8 Flash",
+        "modelKey": "flash38_high",
+        "type": "General-purpose LLM",
+        "score": -0.0313279935621758,
+        "input": "Sequence",
+        "assays": 8,
+        "kind": "llm",
+        "thinking": "high",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "google",
+        "openWeights": false,
+        "std": 0.4577,
+        "ciLow": -0.3304,
+        "ciHigh": 0.247,
+        "rank": 3
+      },
+      {
+        "model": "DeepSeek V4.1 Flash",
+        "modelKey": "deepseek41_flash_max",
+        "type": "General-purpose LLM",
+        "score": -0.2180791944560573,
+        "input": "Sequence",
+        "assays": 8,
+        "kind": "llm",
+        "thinking": "max",
+        "arm": "sequence",
+        "protocol": "Zero-shot (Fixed sequence)",
+        "provider": "deepseek",
+        "openWeights": true,
+        "std": 0.4092,
+        "ciLow": -0.4802,
+        "ciHigh": 0.0466,
+        "rank": 4
       }
     ]
   },
@@ -1082,7 +1935,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 64,
         "protocol": "32 support labels; support order ≤ 1",
         "source": "fewshot-llm-exact.csv",
-        "rank": 1
+        "rank": 1,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 4 Argon",
@@ -1094,7 +1949,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 64,
         "protocol": "32 support labels; support order ≤ 1",
         "source": "fewshot-llm-exact.csv",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash (evidence)",
@@ -1105,10 +1962,12 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
-        "model": "Deepseek V4.1 Flash",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -1117,7 +1976,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 64,
         "protocol": "32 support labels; support order ≤ 1",
         "source": "fewshot-llm-exact.csv",
-        "rank": 4
+        "rank": 4,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Gemini 3.8 Flash (sequence)",
@@ -1128,7 +1989,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 5
+        "rank": 5,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "ESM-2 (650M) + RF",
@@ -1139,7 +2002,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM + RF",
@@ -1150,7 +2015,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Qwen 3.8 27B",
@@ -1162,7 +2029,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 64,
         "protocol": "32 support labels; support order ≤ 1",
         "source": "fewshot-llm-exact.csv",
-        "rank": 8
+        "rank": 8,
+        "provider": "qwen",
+        "openWeights": true
       },
       {
         "model": "ESM-2 (3B) + RF",
@@ -1173,7 +2042,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ProSST + RF",
@@ -1184,7 +2055,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 10
+        "rank": 10,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot + RF",
@@ -1195,7 +2068,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 11
+        "rank": 11,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "variant": "RF-1",
@@ -1226,7 +2101,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 64,
         "protocol": "64 support labels; support order ≤ 2",
         "source": "fewshot-llm-exact.csv",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "GPT 6.1 Sol",
@@ -1238,7 +2115,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 64,
         "protocol": "64 support labels; support order ≤ 2",
         "source": "fewshot-llm-exact.csv",
-        "rank": 2
+        "rank": 2,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash (evidence)",
@@ -1249,7 +2128,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "VenusREM + RF",
@@ -1260,10 +2141,12 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
-        "model": "Deepseek V4.1 Flash",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -1272,7 +2155,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 64,
         "protocol": "64 support labels; support order ≤ 2",
         "source": "fewshot-llm-exact.csv",
-        "rank": 5
+        "rank": 5,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Gemini 3.8 Flash (sequence)",
@@ -1283,7 +2168,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 6
+        "rank": 6,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "ESM-2 (650M) + RF",
@@ -1294,7 +2181,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2 (3B) + RF",
@@ -1305,7 +2194,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Qwen 3.8 27B",
@@ -1317,7 +2208,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 64,
         "protocol": "64 support labels; support order ≤ 2",
         "source": "fewshot-llm-exact.csv",
-        "rank": 9
+        "rank": 9,
+        "provider": "qwen",
+        "openWeights": true
       },
       {
         "model": "ProSST + RF",
@@ -1328,7 +2221,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 10
+        "rank": 10,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot + RF",
@@ -1339,7 +2234,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 11
+        "rank": 11,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "variant": "RF-2",
@@ -1369,7 +2266,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "ESM-2 (650M) + SVR",
@@ -1380,7 +2279,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 2
+        "rank": 2,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Gemini 3.8 Flash (sequence)",
@@ -1391,7 +2292,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "VenusREM + SVR",
@@ -1402,7 +2305,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2 (3B) + SVR",
@@ -1413,7 +2318,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ProSST + SVR",
@@ -1424,7 +2331,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot + SVR",
@@ -1435,7 +2344,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 64,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "variant": "SVR-1",
@@ -1458,7 +2369,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "ESM-2 (650M) + SVR",
@@ -1469,7 +2382,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 2
+        "rank": 2,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM + SVR",
@@ -1480,7 +2395,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ProSST + SVR",
@@ -1491,7 +2408,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2 (3B) + SVR",
@@ -1502,7 +2421,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Gemini 3.8 Flash (sequence)",
@@ -1513,7 +2434,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 6
+        "rank": 6,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "One-hot + SVR",
@@ -1524,7 +2447,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 64,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "variant": "SVR-2",
@@ -1548,7 +2473,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 27,
         "protocol": "14–32 support labels; support order ≤ 1",
         "source": "fewshot-llm-exact.csv",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "GPT 6.1 Sol",
@@ -1560,7 +2487,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 27,
         "protocol": "14–32 support labels; support order ≤ 1",
         "source": "fewshot-llm-exact.csv",
-        "rank": 2
+        "rank": 2,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash (sequence)",
@@ -1571,7 +2500,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash (evidence)",
@@ -1582,10 +2513,12 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 4
+        "rank": 4,
+        "provider": "google",
+        "openWeights": false
       },
       {
-        "model": "Deepseek V4.1 Flash",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -1594,7 +2527,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 27,
         "protocol": "14–32 support labels; support order ≤ 1",
         "source": "fewshot-llm-exact.csv",
-        "rank": 5
+        "rank": 5,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Qwen 3.8 27B",
@@ -1606,7 +2541,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 27,
         "protocol": "14–32 support labels; support order ≤ 1",
         "source": "fewshot-llm-exact.csv",
-        "rank": 6
+        "rank": 6,
+        "provider": "qwen",
+        "openWeights": true
       },
       {
         "model": "One-hot + RF",
@@ -1617,7 +2554,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNAErnie + RF",
@@ -1628,7 +2567,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM + RF",
@@ -1639,7 +2580,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Evo2 + RF",
@@ -1650,7 +2593,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 10
+        "rank": 10,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RiNALMo + RF",
@@ -1661,7 +2606,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 11
+        "rank": 11,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ViennaRNA + RF",
@@ -1672,7 +2619,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 12
+        "rank": 12,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "variant": "RF-1",
@@ -1703,7 +2652,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 27,
         "protocol": "46–64 support labels; support order ≤ 2",
         "source": "fewshot-llm-exact.csv",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "GPT 6.1 Sol",
@@ -1715,7 +2666,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 27,
         "protocol": "46–64 support labels; support order ≤ 2",
         "source": "fewshot-llm-exact.csv",
-        "rank": 2
+        "rank": 2,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash (sequence)",
@@ -1726,7 +2679,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash (evidence)",
@@ -1737,10 +2692,12 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 4
+        "rank": 4,
+        "provider": "google",
+        "openWeights": false
       },
       {
-        "model": "Deepseek V4.1 Flash",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -1749,7 +2706,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 27,
         "protocol": "46–64 support labels; support order ≤ 2",
         "source": "fewshot-llm-exact.csv",
-        "rank": 5
+        "rank": 5,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Qwen 3.8 27B",
@@ -1761,7 +2720,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 27,
         "protocol": "46–64 support labels; support order ≤ 2",
         "source": "fewshot-llm-exact.csv",
-        "rank": 6
+        "rank": 6,
+        "provider": "qwen",
+        "openWeights": true
       },
       {
         "model": "One-hot + RF",
@@ -1772,7 +2733,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM + RF",
@@ -1783,7 +2746,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNAErnie + RF",
@@ -1794,7 +2759,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RiNALMo + RF",
@@ -1805,7 +2772,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 10
+        "rank": 10,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Evo2 + RF",
@@ -1816,7 +2785,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 11
+        "rank": 11,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ViennaRNA + RF",
@@ -1827,7 +2798,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 12
+        "rank": 12,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "variant": "RF-2",
@@ -1857,7 +2830,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash (evidence)",
@@ -1868,7 +2843,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "One-hot + SVR",
@@ -1879,7 +2856,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM + SVR",
@@ -1890,7 +2869,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNAErnie + SVR",
@@ -1901,7 +2882,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RiNALMo + SVR",
@@ -1912,7 +2895,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ViennaRNA + SVR",
@@ -1923,7 +2908,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Evo2 + SVR",
@@ -1934,7 +2921,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 27,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "variant": "SVR-1",
@@ -1957,7 +2946,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash (evidence)",
@@ -1968,7 +2959,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "One-hot + SVR",
@@ -1979,7 +2972,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNAErnie + SVR",
@@ -1990,7 +2985,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM + SVR",
@@ -2001,7 +2998,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RiNALMo + SVR",
@@ -2012,7 +3011,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ViennaRNA + SVR",
@@ -2023,7 +3024,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Evo2 + SVR",
@@ -2034,7 +3037,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 27,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "variant": "SVR-2",
@@ -2058,7 +3063,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 14,
         "protocol": "24–32 support labels; support order ≤ 1",
         "source": "fewshot-llm-exact.csv",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "GPT 6.1 Sol",
@@ -2070,10 +3077,12 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 14,
         "protocol": "24–32 support labels; support order ≤ 1",
         "source": "fewshot-llm-exact.csv",
-        "rank": 2
+        "rank": 2,
+        "provider": "openai",
+        "openWeights": false
       },
       {
-        "model": "Deepseek V4.1 Flash",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -2082,7 +3091,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 14,
         "protocol": "24–32 support labels; support order ≤ 1",
         "source": "fewshot-llm-exact.csv",
-        "rank": 3
+        "rank": 3,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Gemini 3.8 Flash (evidence)",
@@ -2093,7 +3104,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 4
+        "rank": 4,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash (sequence)",
@@ -2104,7 +3117,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 5
+        "rank": 5,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Qwen 3.8 27B",
@@ -2116,7 +3131,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 14,
         "protocol": "24–32 support labels; support order ≤ 1",
         "source": "fewshot-llm-exact.csv",
-        "rank": 6
+        "rank": 6,
+        "provider": "qwen",
+        "openWeights": true
       },
       {
         "model": "VenusREM + RF",
@@ -2127,7 +3144,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ProSST + RF",
@@ -2138,7 +3157,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2 (650M) + RF",
@@ -2149,7 +3170,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot + RF",
@@ -2160,7 +3183,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 10
+        "rank": 10,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2 (3B) + RF",
@@ -2171,7 +3196,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 11
+        "rank": 11,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "variant": "RF-1",
@@ -2202,7 +3229,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 14,
         "protocol": "56–64 support labels; support order ≤ 2",
         "source": "fewshot-llm-exact.csv",
-        "rank": 1
+        "rank": 1,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 4 Argon",
@@ -2214,10 +3243,12 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 14,
         "protocol": "56–64 support labels; support order ≤ 2",
         "source": "fewshot-llm-exact.csv",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
-        "model": "Deepseek V4.1 Flash",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -2226,7 +3257,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 14,
         "protocol": "56–64 support labels; support order ≤ 2",
         "source": "fewshot-llm-exact.csv",
-        "rank": 3
+        "rank": 3,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Gemini 3.8 Flash (evidence)",
@@ -2237,7 +3270,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 4
+        "rank": 4,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash (sequence)",
@@ -2248,7 +3283,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 5
+        "rank": 5,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Qwen 3.8 27B",
@@ -2260,7 +3297,9 @@ window.EVAGENT_LEADERBOARDS = {
         "assays": 14,
         "protocol": "56–64 support labels; support order ≤ 2",
         "source": "fewshot-llm-exact.csv",
-        "rank": 6
+        "rank": 6,
+        "provider": "qwen",
+        "openWeights": true
       },
       {
         "model": "One-hot + RF",
@@ -2271,7 +3310,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM + RF",
@@ -2282,7 +3323,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ProSST + RF",
@@ -2293,7 +3336,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2 (650M) + RF",
@@ -2304,7 +3349,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 10
+        "rank": 10,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2 (3B) + RF",
@@ -2315,7 +3362,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 11
+        "rank": 11,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "variant": "RF-2",
@@ -2345,7 +3394,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash (sequence)",
@@ -2356,7 +3407,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "VenusREM + SVR",
@@ -2367,7 +3420,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ProSST + SVR",
@@ -2378,7 +3433,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2 (650M) + SVR",
@@ -2389,7 +3446,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2 (3B) + SVR",
@@ -2400,7 +3459,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot + SVR",
@@ -2411,7 +3472,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 14,
         "protocol": "24–32 examples; support order ≤ 1",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "variant": "SVR-1",
@@ -2434,7 +3497,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "One-hot + SVR",
@@ -2445,7 +3510,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 2
+        "rank": 2,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Gemini 3.8 Flash (sequence)",
@@ -2456,7 +3523,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "VenusREM + SVR",
@@ -2467,7 +3536,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ProSST + SVR",
@@ -2478,7 +3549,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2 (650M) + SVR",
@@ -2489,7 +3562,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM-2 (3B) + SVR",
@@ -2500,7 +3575,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + SVR",
         "assays": 14,
         "protocol": "56–64 examples; support order ≤ 2",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "variant": "SVR-2",
@@ -2523,7 +3600,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 56,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 1
+        "rank": 1,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 4 Argon",
@@ -2534,7 +3613,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 56,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -2545,10 +3626,12 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 56,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -2556,7 +3639,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 56,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 4
+        "rank": 4,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Qwen 3.8 27B",
@@ -2567,7 +3652,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 56,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 5
+        "rank": 5,
+        "provider": "qwen",
+        "openWeights": true
       }
     ],
     "variant": "LLM-1",
@@ -2590,7 +3677,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 56,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "GPT 6.1 Sol",
@@ -2601,7 +3690,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 56,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 2
+        "rank": 2,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -2612,10 +3703,12 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 56,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -2623,7 +3716,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 56,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 4
+        "rank": 4,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Qwen 3.8 27B",
@@ -2634,7 +3729,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 56,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 5
+        "rank": 5,
+        "provider": "qwen",
+        "openWeights": true
       }
     ],
     "variant": "LLM-2",
@@ -2657,7 +3754,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 10,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "GPT 6.1 Sol",
@@ -2668,7 +3767,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 10,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 2
+        "rank": 2,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -2679,10 +3780,12 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 10,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -2690,7 +3793,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 10,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 4
+        "rank": 4,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Qwen 3.8 27B",
@@ -2701,7 +3806,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 10,
         "protocol": "14–32 examples; support order ≤ 1",
-        "rank": 5
+        "rank": 5,
+        "provider": "qwen",
+        "openWeights": true
       }
     ],
     "variant": "LLM-1",
@@ -2724,7 +3831,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 10,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "GPT 6.1 Sol",
@@ -2735,7 +3844,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 10,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 2
+        "rank": 2,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -2746,10 +3857,12 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 10,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -2757,7 +3870,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 10,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 4
+        "rank": 4,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Qwen 3.8 27B",
@@ -2768,7 +3883,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 10,
         "protocol": "46–64 examples; support order ≤ 2",
-        "rank": 5
+        "rank": 5,
+        "provider": "qwen",
+        "openWeights": true
       }
     ],
     "variant": "LLM-2",
@@ -2791,7 +3908,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 7,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 1
+        "rank": 1,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 4 Argon",
@@ -2802,10 +3921,12 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 7,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -2813,7 +3934,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 7,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 3
+        "rank": 3,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -2824,7 +3947,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 7,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 4
+        "rank": 4,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Qwen 3.8 27B",
@@ -2835,7 +3960,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 7,
         "protocol": "32 examples; support order ≤ 1",
-        "rank": 5
+        "rank": 5,
+        "provider": "qwen",
+        "openWeights": true
       }
     ],
     "variant": "LLM-1",
@@ -2858,7 +3985,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 7,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 1
+        "rank": 1,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 4 Argon",
@@ -2869,10 +3998,12 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 7,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -2880,7 +4011,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 7,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 3
+        "rank": 3,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -2891,7 +4024,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 7,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 4
+        "rank": 4,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Qwen 3.8 27B",
@@ -2902,7 +4037,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + available MSA / structure",
         "assays": 7,
         "protocol": "64 examples; support order ≤ 2",
-        "rank": 5
+        "rank": 5,
+        "provider": "qwen",
+        "openWeights": true
       }
     ],
     "variant": "LLM-2",
@@ -2926,7 +4063,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 47,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -2938,7 +4077,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 47,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "ESM2 650M",
@@ -2950,7 +4091,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B zero-shot",
@@ -2962,7 +4105,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 47,
         "protocol": "Zero-shot reference",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B",
@@ -2974,7 +4119,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "EvolvePro",
@@ -2986,7 +4133,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM",
@@ -2998,7 +4147,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot",
@@ -3010,7 +4161,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -3022,7 +4175,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 47,
         "protocol": "Random reference",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -3047,7 +4202,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 47,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -3059,7 +4216,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 47,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "ESM2 3B",
@@ -3071,7 +4230,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "EvolvePro",
@@ -3083,7 +4244,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 650M",
@@ -3095,7 +4258,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM",
@@ -3107,7 +4272,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot",
@@ -3119,7 +4286,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B zero-shot",
@@ -3131,7 +4300,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 47,
         "protocol": "Zero-shot reference",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -3143,7 +4314,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 47,
         "protocol": "Random reference",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -3168,7 +4341,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 47,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -3180,7 +4355,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 47,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "ESM2 650M",
@@ -3192,7 +4369,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "EvolvePro",
@@ -3204,7 +4383,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B",
@@ -3216,7 +4397,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM",
@@ -3228,7 +4411,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot",
@@ -3240,7 +4425,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B zero-shot",
@@ -3252,7 +4439,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 47,
         "protocol": "Zero-shot reference",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -3264,7 +4453,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 47,
         "protocol": "Random reference",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -3289,7 +4480,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 47,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -3301,7 +4494,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 47,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "EvolvePro",
@@ -3313,7 +4508,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 650M",
@@ -3325,7 +4522,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B",
@@ -3337,7 +4536,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM",
@@ -3349,7 +4550,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot",
@@ -3361,7 +4564,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B zero-shot",
@@ -3373,7 +4578,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 47,
         "protocol": "Zero-shot reference",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -3385,7 +4592,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 47,
         "protocol": "Random reference",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -3410,7 +4619,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 47,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -3422,7 +4633,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 47,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "EvolvePro",
@@ -3434,7 +4647,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 650M",
@@ -3446,7 +4661,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B",
@@ -3458,7 +4675,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM",
@@ -3470,7 +4689,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot",
@@ -3482,7 +4703,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 47,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B zero-shot",
@@ -3494,7 +4717,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 47,
         "protocol": "Zero-shot reference",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -3506,7 +4731,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 47,
         "protocol": "Random reference",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -3531,7 +4758,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 18,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -3543,7 +4772,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 18,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "RNA-FM zero-shot",
@@ -3555,7 +4786,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 18,
         "protocol": "Zero-shot reference",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM (RNA)",
@@ -3567,7 +4800,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Evo2 (RNA)",
@@ -3579,7 +4814,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot",
@@ -3591,7 +4828,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -3603,7 +4842,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 18,
         "protocol": "Random reference",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -3628,7 +4869,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 18,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -3640,7 +4883,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 18,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "One-hot",
@@ -3652,7 +4897,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Evo2 (RNA)",
@@ -3664,7 +4911,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM zero-shot",
@@ -3676,7 +4925,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 18,
         "protocol": "Zero-shot reference",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM (RNA)",
@@ -3688,7 +4939,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -3700,7 +4953,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 18,
         "protocol": "Random reference",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -3725,7 +4980,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 18,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -3737,7 +4994,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 18,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "One-hot",
@@ -3749,7 +5008,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM (RNA)",
@@ -3761,7 +5022,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Evo2 (RNA)",
@@ -3773,7 +5036,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM zero-shot",
@@ -3785,7 +5050,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 18,
         "protocol": "Zero-shot reference",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -3797,7 +5064,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 18,
         "protocol": "Random reference",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -3822,7 +5091,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 18,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -3834,7 +5105,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 18,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "One-hot",
@@ -3846,7 +5119,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM (RNA)",
@@ -3858,7 +5133,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Evo2 (RNA)",
@@ -3870,7 +5147,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM zero-shot",
@@ -3882,7 +5161,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 18,
         "protocol": "Zero-shot reference",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -3894,7 +5175,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 18,
         "protocol": "Random reference",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -3919,7 +5202,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 18,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -3931,7 +5216,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 18,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "One-hot",
@@ -3943,7 +5230,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM (RNA)",
@@ -3955,7 +5244,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Evo2 (RNA)",
@@ -3967,7 +5258,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 18,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "RNA-FM zero-shot",
@@ -3979,7 +5272,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 18,
         "protocol": "Zero-shot reference",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -3991,7 +5286,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 18,
         "protocol": "Random reference",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -4016,7 +5313,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 37,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -4028,7 +5327,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 37,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "One-hot",
@@ -4040,7 +5341,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "EvolvePro",
@@ -4052,7 +5355,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 650M",
@@ -4064,7 +5369,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM",
@@ -4076,7 +5383,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B",
@@ -4088,7 +5397,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 1; 32 prior examples",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B zero-shot",
@@ -4100,7 +5411,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 37,
         "protocol": "Zero-shot reference",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -4112,7 +5425,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 37,
         "protocol": "Random reference",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -4137,7 +5452,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 37,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -4149,7 +5466,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 37,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "EvolvePro",
@@ -4161,7 +5480,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM",
@@ -4173,7 +5494,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B",
@@ -4185,7 +5508,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot",
@@ -4197,7 +5522,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 650M",
@@ -4209,7 +5536,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 2; 64 prior examples",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B zero-shot",
@@ -4221,7 +5550,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 37,
         "protocol": "Zero-shot reference",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -4233,7 +5564,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 37,
         "protocol": "Random reference",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -4258,7 +5591,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 37,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -4270,7 +5605,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 37,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "EvolvePro",
@@ -4282,7 +5619,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "One-hot",
@@ -4294,7 +5633,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM",
@@ -4306,7 +5647,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B",
@@ -4318,7 +5661,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 650M",
@@ -4330,7 +5675,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 3; 96 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B zero-shot",
@@ -4342,7 +5689,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 37,
         "protocol": "Zero-shot reference",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -4354,7 +5703,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 37,
         "protocol": "Random reference",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -4379,7 +5730,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 37,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -4391,7 +5744,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 37,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "One-hot",
@@ -4403,7 +5758,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM",
@@ -4415,7 +5772,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "EvolvePro",
@@ -4427,7 +5786,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 650M",
@@ -4439,7 +5800,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B",
@@ -4451,7 +5814,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 4; 128 prior examples",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B zero-shot",
@@ -4463,7 +5828,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 37,
         "protocol": "Zero-shot reference",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -4475,7 +5842,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 37,
         "protocol": "Random reference",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -4500,7 +5869,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 37,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -4512,7 +5883,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence + feedback",
         "assays": 37,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "One-hot",
@@ -4524,7 +5897,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 3
+        "rank": 3,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "EvolvePro",
@@ -4536,7 +5911,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 4
+        "rank": 4,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "VenusREM",
@@ -4548,7 +5925,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B",
@@ -4560,7 +5939,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 650M",
@@ -4572,7 +5953,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Representation + RF",
         "assays": 37,
         "protocol": "Round 5; 160 prior examples",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "ESM2 3B zero-shot",
@@ -4584,7 +5967,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Sequence",
         "assays": 37,
         "protocol": "Zero-shot reference",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Random",
@@ -4596,7 +5981,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "Random sampling",
         "assays": 37,
         "protocol": "Random reference",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       }
     ],
     "percent": true,
@@ -4620,7 +6007,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 1
+        "rank": 1,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "GPT 6.1 Sol",
@@ -4631,7 +6020,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 2
+        "rank": 2,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -4642,10 +6033,12 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek41_flash_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -4653,7 +6046,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 4
+        "rank": 4,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "DeePhase",
@@ -4664,7 +6059,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "PSPHunter",
@@ -4675,7 +6072,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "PSPredictor",
@@ -4686,7 +6085,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "PSTP",
@@ -4697,7 +6098,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       }
     ]
   },
@@ -4718,7 +6121,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 1
+        "rank": 1,
+        "provider": "openai",
+        "openWeights": false
       },
       {
         "model": "Gemini 4 Argon",
@@ -4729,7 +6134,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 2
+        "rank": 2,
+        "provider": "google",
+        "openWeights": false
       },
       {
         "model": "Gemini 3.8 Flash",
@@ -4740,10 +6147,12 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 3
+        "rank": 3,
+        "provider": "google",
+        "openWeights": false
       },
       {
-        "model": "DeepSeek V4.1",
+        "model": "DeepSeek V4.1 Flash",
         "modelKey": "deepseek41_flash_max",
         "type": "General-purpose LLM",
         "kind": "llm",
@@ -4751,7 +6160,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 4
+        "rank": 4,
+        "provider": "deepseek",
+        "openWeights": true
       },
       {
         "model": "Peptide length",
@@ -4762,7 +6173,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 5
+        "rank": 5,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Aromatic fraction",
@@ -4773,7 +6186,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 6
+        "rank": 6,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "DeePhase",
@@ -4784,7 +6199,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 7
+        "rank": 7,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "PSPHunter",
@@ -4795,7 +6212,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 8
+        "rank": 8,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "PSTP",
@@ -4806,7 +6225,9 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 9
+        "rank": 9,
+        "provider": "biofm",
+        "openWeights": true
       },
       {
         "model": "Charged fraction",
@@ -4817,8 +6238,664 @@ window.EVAGENT_LEADERBOARDS = {
         "input": "sequence",
         "assays": 1,
         "protocol": "External peptide evaluation",
-        "rank": 10
+        "rank": 10,
+        "provider": "biofm",
+        "openWeights": true
       }
     ]
   }
 };
+window.MUTABENCH_OVERVIEW = {
+  "schema": "mutabench-overview-v1",
+  "tracks": [
+    {
+      "key": "protein",
+      "label": "Protein",
+      "metric": "Signed Spearman ρ",
+      "n": 50
+    },
+    {
+      "key": "rna",
+      "label": "RNA",
+      "metric": "Signed Spearman ρ",
+      "n": 28
+    },
+    {
+      "key": "protein-protein",
+      "label": "Protein–Protein",
+      "metric": "Signed Spearman ρ",
+      "n": 27
+    },
+    {
+      "key": "protein-rna",
+      "label": "Protein–RNA",
+      "metric": "Signed Spearman ρ",
+      "n": 7
+    },
+    {
+      "key": "protein-dna",
+      "label": "Protein–DNA",
+      "metric": "Signed Spearman ρ",
+      "n": 15
+    },
+    {
+      "key": "protein-ligand",
+      "label": "Protein–Ligand",
+      "metric": "Signed Spearman ρ",
+      "n": 4
+    },
+    {
+      "key": "ligand",
+      "label": "Ligand classification",
+      "metric": "AUROC",
+      "n": 13
+    },
+    {
+      "key": "ligand-regression",
+      "label": "Ligand regression",
+      "metric": "Signed Spearman ρ",
+      "n": 8
+    }
+  ],
+  "rows": [
+    {
+      "model": "Gemini 4 Argon",
+      "kind": "llm",
+      "type": "General-purpose LLM",
+      "provider": "google",
+      "openWeights": false,
+      "scores": {
+        "protein": 0.5411,
+        "rna": 0.3955,
+        "protein-protein": 0.4371,
+        "protein-rna": 0.3308,
+        "protein-dna": 0.3923,
+        "protein-ligand": 0.6333,
+        "ligand": 0.89,
+        "ligand-regression": 0.7435
+      },
+      "arms": {
+        "protein": "Sequence + structure",
+        "rna": "Sequence + MSA + structure",
+        "protein-protein": "Sequence + structure",
+        "protein-rna": "Sequence + MSA + structure",
+        "protein-dna": "Sequence + structure",
+        "protein-ligand": "Sequence + structure",
+        "ligand": "SMILES + computed 3D",
+        "ligand-regression": "SMILES"
+      },
+      "coverage": 8,
+      "macroMean": 0.5454
+    },
+    {
+      "model": "Gemini 3.8 Flash",
+      "kind": "llm",
+      "type": "General-purpose LLM",
+      "provider": "google",
+      "openWeights": false,
+      "scores": {
+        "protein": 0.5051,
+        "rna": 0.2909,
+        "protein-protein": 0.3785,
+        "protein-rna": 0.3922,
+        "protein-dna": 0.3814,
+        "protein-ligand": 0.6494,
+        "ligand": 0.8628,
+        "ligand-regression": 0.6514
+      },
+      "arms": {
+        "protein": "Sequence + MSA + structure",
+        "rna": "Sequence + MSA",
+        "protein-protein": "Sequence + structure",
+        "protein-rna": "Sequence + MSA + structure",
+        "protein-dna": "Sequence + MSA + structure",
+        "protein-ligand": "Sequence + structure",
+        "ligand": "SMILES + computed 3D",
+        "ligand-regression": "SMILES + computed 3D"
+      },
+      "coverage": 8,
+      "macroMean": 0.514
+    },
+    {
+      "model": "GPT 6.1 Sol",
+      "kind": "llm",
+      "type": "General-purpose LLM",
+      "provider": "openai",
+      "openWeights": false,
+      "scores": {
+        "protein": 0.558,
+        "rna": 0.3487,
+        "protein-protein": 0.4034,
+        "protein-rna": 0.3348,
+        "protein-dna": 0.3571,
+        "protein-ligand": 0.4972,
+        "ligand": 0.8809,
+        "ligand-regression": 0.6975
+      },
+      "arms": {
+        "protein": "Sequence + MSA + structure",
+        "rna": "Sequence + MSA + structure",
+        "protein-protein": "Sequence + MSA + structure",
+        "protein-rna": "Sequence",
+        "protein-dna": "Sequence + MSA + structure",
+        "protein-ligand": "Sequence + MSA + structure",
+        "ligand": "SMILES",
+        "ligand-regression": "SMILES + computed 3D"
+      },
+      "coverage": 8,
+      "macroMean": 0.5097
+    },
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "kind": "llm",
+      "type": "General-purpose LLM",
+      "provider": "deepseek",
+      "openWeights": true,
+      "scores": {
+        "protein": 0.4011,
+        "rna": 0.1662,
+        "protein-protein": 0.3108,
+        "protein-rna": 0.2856,
+        "protein-dna": 0.3065,
+        "protein-ligand": 0.4446,
+        "ligand": 0.8292,
+        "ligand-regression": 0.5266
+      },
+      "arms": {
+        "protein": "Sequence + MSA + structure",
+        "rna": "Sequence + MSA",
+        "protein-protein": "Sequence + MSA + structure",
+        "protein-rna": "Sequence + MSA + structure",
+        "protein-dna": "Sequence + MSA + structure",
+        "protein-ligand": "Sequence + structure",
+        "ligand": "SMILES + computed 3D",
+        "ligand-regression": "SMILES"
+      },
+      "coverage": 8,
+      "macroMean": 0.4088
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "kind": "llm",
+      "type": "General-purpose LLM",
+      "provider": "qwen",
+      "openWeights": true,
+      "scores": {
+        "protein": 0.4263,
+        "rna": 0.1782,
+        "protein-protein": 0.2298,
+        "protein-rna": 0.2915,
+        "protein-dna": 0.4203,
+        "protein-ligand": 0.364,
+        "ligand": 0.7372,
+        "ligand-regression": 0.3299
+      },
+      "arms": {
+        "protein": "Sequence + MSA + structure",
+        "rna": "Sequence + MSA",
+        "protein-protein": "Sequence + MSA + structure",
+        "protein-rna": "Sequence + MSA + structure",
+        "protein-dna": "Sequence + MSA + structure",
+        "protein-ligand": "Sequence + structure",
+        "ligand": "SMILES + computed 3D",
+        "ligand-regression": "SMILES"
+      },
+      "coverage": 8,
+      "macroMean": 0.3721
+    },
+    {
+      "model": "ESM-2",
+      "kind": "baseline",
+      "type": "Complex specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-protein": 0.2398,
+        "protein-rna": 0.2131,
+        "protein-dna": -0.0233,
+        "protein-ligand": 0.1061
+      },
+      "arms": {
+        "protein-protein": "Specialist protocol",
+        "protein-rna": "Sequence",
+        "protein-dna": "Sequence",
+        "protein-ligand": "Sequence"
+      },
+      "coverage": 4,
+      "macroMean": 0.1339
+    },
+    {
+      "model": "RDKit + XGBoost",
+      "kind": "baseline",
+      "type": "Molecular baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "ligand": 0.8308,
+        "ligand-regression": 0.5841
+      },
+      "arms": {
+        "ligand": "Specialist protocol",
+        "ligand-regression": "Specialist protocol"
+      },
+      "coverage": 2,
+      "macroMean": 0.7074
+    },
+    {
+      "model": "Chemprop",
+      "kind": "baseline",
+      "type": "Molecular baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "ligand": 0.7947,
+        "ligand-regression": 0.5689
+      },
+      "arms": {
+        "ligand": "Specialist protocol",
+        "ligand-regression": "Specialist protocol"
+      },
+      "coverage": 2,
+      "macroMean": 0.6818
+    },
+    {
+      "model": "ECFP4 + RF",
+      "kind": "baseline",
+      "type": "Molecular baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "ligand": 0.8026,
+        "ligand-regression": 0.4778
+      },
+      "arms": {
+        "ligand": "Specialist protocol",
+        "ligand-regression": "Specialist protocol"
+      },
+      "coverage": 2,
+      "macroMean": 0.6402
+    },
+    {
+      "model": "Uni-Mol",
+      "kind": "baseline",
+      "type": "Molecular baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "ligand": 0.7461,
+        "ligand-regression": 0.3079
+      },
+      "arms": {
+        "ligand": "Specialist protocol",
+        "ligand-regression": "Specialist protocol"
+      },
+      "coverage": 2,
+      "macroMean": 0.527
+    },
+    {
+      "model": "FoldX",
+      "kind": "baseline",
+      "type": "Complex specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-protein": 0.2031,
+        "protein-dna": 0.3056
+      },
+      "arms": {
+        "protein-protein": "Specialist protocol",
+        "protein-dna": "structure"
+      },
+      "coverage": 2,
+      "macroMean": 0.2543
+    },
+    {
+      "model": "mCSM-NA",
+      "kind": "baseline",
+      "type": "Specialist / task baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-rna": 0.1701,
+        "protein-dna": 0.1159
+      },
+      "arms": {
+        "protein-rna": "structure",
+        "protein-dna": "structure"
+      },
+      "coverage": 2,
+      "macroMean": 0.143
+    },
+    {
+      "model": "AIDO-RAG (16B)",
+      "kind": "baseline",
+      "type": "Protein specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein": 0.5699
+      },
+      "arms": {
+        "protein": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.5699
+    },
+    {
+      "model": "VenusREM",
+      "kind": "baseline",
+      "type": "Protein specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein": 0.5546
+      },
+      "arms": {
+        "protein": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.5546
+    },
+    {
+      "model": "ProSST (K=2048)",
+      "kind": "baseline",
+      "type": "Protein specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein": 0.5486
+      },
+      "arms": {
+        "protein": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.5486
+    },
+    {
+      "model": "S3F-MSA",
+      "kind": "baseline",
+      "type": "Protein specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein": 0.5406
+      },
+      "arms": {
+        "protein": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.5406
+    },
+    {
+      "model": "ESM2 (650M)",
+      "kind": "baseline",
+      "type": "Protein specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein": 0.5055
+      },
+      "arms": {
+        "protein": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.5055
+    },
+    {
+      "model": "RosettaLigand",
+      "kind": "baseline",
+      "type": "Specialist / task baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-ligand": 0.4788
+      },
+      "arms": {
+        "protein-ligand": "structure"
+      },
+      "coverage": 1,
+      "macroMean": 0.4788
+    },
+    {
+      "model": "EVmutation / Potts",
+      "kind": "baseline",
+      "type": "Specialist / task baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-ligand": 0.2909
+      },
+      "arms": {
+        "protein-ligand": "MSA"
+      },
+      "coverage": 1,
+      "macroMean": 0.2909
+    },
+    {
+      "model": "PremPRI",
+      "kind": "baseline",
+      "type": "Specialist / task baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-rna": 0.2607
+      },
+      "arms": {
+        "protein-rna": "structure"
+      },
+      "coverage": 1,
+      "macroMean": 0.2607
+    },
+    {
+      "model": "PremPDI",
+      "kind": "baseline",
+      "type": "Specialist / task baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-dna": 0.2372
+      },
+      "arms": {
+        "protein-dna": "structure"
+      },
+      "coverage": 1,
+      "macroMean": 0.2372
+    },
+    {
+      "model": "MSA-only",
+      "kind": "baseline",
+      "type": "Specialist / task baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-rna": 0.2186
+      },
+      "arms": {
+        "protein-rna": "MSA"
+      },
+      "coverage": 1,
+      "macroMean": 0.2186
+    },
+    {
+      "model": "PPIformer",
+      "kind": "baseline",
+      "type": "Complex specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-protein": 0.1977
+      },
+      "arms": {
+        "protein-protein": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.1977
+    },
+    {
+      "model": "RNAErnie",
+      "kind": "baseline",
+      "type": "RNA / genomic specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "rna": 0.1484
+      },
+      "arms": {
+        "rna": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.1484
+    },
+    {
+      "model": "Nucleotide Transformer",
+      "kind": "baseline",
+      "type": "RNA / genomic specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "rna": 0.1419
+      },
+      "arms": {
+        "rna": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.1419
+    },
+    {
+      "model": "RNA-FM",
+      "kind": "baseline",
+      "type": "RNA / genomic specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "rna": 0.1197
+      },
+      "arms": {
+        "rna": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.1197
+    },
+    {
+      "model": "Evo2",
+      "kind": "baseline",
+      "type": "RNA / genomic specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "rna": 0.0801
+      },
+      "arms": {
+        "rna": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.0801
+    },
+    {
+      "model": "RiNALMo",
+      "kind": "baseline",
+      "type": "RNA / genomic specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "rna": 0.0597
+      },
+      "arms": {
+        "rna": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.0597
+    },
+    {
+      "model": "PDA-MutPred",
+      "kind": "baseline",
+      "type": "Specialist / task baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-dna": 0.0593
+      },
+      "arms": {
+        "protein-dna": "structure"
+      },
+      "coverage": 1,
+      "macroMean": 0.0593
+    },
+    {
+      "model": "DDAffinity",
+      "kind": "baseline",
+      "type": "Complex specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-protein": 0.0479
+      },
+      "arms": {
+        "protein-protein": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.0479
+    },
+    {
+      "model": "CoPRA",
+      "kind": "baseline",
+      "type": "Specialist / task baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-rna": 0.0477
+      },
+      "arms": {
+        "protein-rna": "Sequence + structure"
+      },
+      "coverage": 1,
+      "macroMean": 0.0477
+    },
+    {
+      "model": "Evo1.5",
+      "kind": "baseline",
+      "type": "RNA / genomic specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "rna": 0.0275
+      },
+      "arms": {
+        "rna": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.0275
+    },
+    {
+      "model": "Evo1",
+      "kind": "baseline",
+      "type": "RNA / genomic specialist",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "rna": 0.0143
+      },
+      "arms": {
+        "rna": "Specialist protocol"
+      },
+      "coverage": 1,
+      "macroMean": 0.0143
+    },
+    {
+      "model": "Boltz-2 affinity",
+      "kind": "baseline",
+      "type": "Specialist / task baseline",
+      "provider": "biofm",
+      "openWeights": true,
+      "scores": {
+        "protein-ligand": -0.0275
+      },
+      "arms": {
+        "protein-ligand": "Sequence + MSA"
+      },
+      "coverage": 1,
+      "macroMean": -0.0275
+    }
+  ]
+};
+window.EVAGENT_LEADERBOARDS = window.MUTABENCH_LEADERBOARDS;
